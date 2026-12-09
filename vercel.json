@@ -39,10 +39,6 @@
     {
       "source": "/arquitetos",
       "destination": "/arquitetos/index.html"
-    },
-    {
-      "source": "/engenheiros",
-      "destination": "/engenheiros/index.html"
     }
   ],
   "redirects": [
@@ -59,6 +55,21 @@
     {
       "source": "/empresarios/index.html",
       "destination": "/autonomos",
+      "permanent": true
+    },
+    {
+      "source": "/engenheiros",
+      "destination": "/arquitetos",
+      "permanent": true
+    },
+    {
+      "source": "/engenheiros/",
+      "destination": "/arquitetos",
+      "permanent": true
+    },
+    {
+      "source": "/engenheiros/index.html",
+      "destination": "/arquitetos",
       "permanent": true
     }
   ]
