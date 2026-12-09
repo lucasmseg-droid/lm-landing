@@ -39,6 +39,10 @@
     {
       "source": "/arquitetos",
       "destination": "/arquitetos/index.html"
+    },
+    {
+      "source": "/plano-de-saude",
+      "destination": "/plano-de-saude/index.html"
     }
   ],
   "redirects": [
