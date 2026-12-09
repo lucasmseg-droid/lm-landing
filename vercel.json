@@ -1,0 +1,52 @@
+{
+  "rewrites": [
+    {
+      "source": "/dentistas",
+      "destination": "/dentistas/index.html"
+    },
+    {
+      "source": "/medicos",
+      "destination": "/medicos/index.html"
+    },
+    {
+      "source": "/fisioterapeutas",
+      "destination": "/fisioterapeutas/index.html"
+    },
+    {
+      "source": "/esteticistas",
+      "destination": "/esteticistas/index.html"
+    },
+    {
+      "source": "/veterinarios",
+      "destination": "/veterinarios/index.html"
+    },
+    {
+      "source": "/autonomos",
+      "destination": "/autonomos/index.html"
+    },
+    {
+      "source": "/personal-trainers",
+      "destination": "/personal-trainers/index.html"
+    },
+    {
+      "source": "/psicologos",
+      "destination": "/psicologos/index.html"
+    },
+    {
+      "source": "/empresarios",
+      "destination": "/empresarios/index.html"
+    },
+    {
+      "source": "/advogados",
+      "destination": "/advogados/index.html"
+    },
+    {
+      "source": "/arquitetos",
+      "destination": "/arquitetos/index.html"
+    },
+    {
+      "source": "/engenheiros",
+      "destination": "/engenheiros/index.html"
+    }
+  ]
+}
