@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lmgestaoderiscos.vercel.app/</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/dentistas</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/medicos</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/fisioterapeutas</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/esteticistas</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/veterinarios</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/autonomos</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/personal-trainers</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/psicologos</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/empresarios</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/advogados</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/arquitetos</loc></url>
+  <url><loc>https://lmgestaoderiscos.vercel.app/engenheiros</loc></url>
 </urlset>
