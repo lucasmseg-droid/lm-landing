@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lmgestaoderiscos.vercel.app/sitemap.xml
+Sitemap: https://lmgestaoderiscos.com.br/sitemap.xml
