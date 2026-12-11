@@ -1,0 +1,31 @@
+.lm-author-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.65rem 0 0;
+}
+.lm-author-card img {
+  width: clamp(72px, 17vw, 108px);
+  height: auto;
+  flex: none;
+  border: 1px solid #8fb8cd;
+  border-radius: 50%;
+}
+.lm-author-card a {
+  color: inherit;
+  text-underline-offset: .22em;
+}
+.lm-author-card strong {
+  display: block;
+  margin-bottom: .2rem;
+  font-size: 1.15rem;
+}
+.lm-author-card span {
+  display: block;
+  font-size: .93rem;
+}
+.lm-author-portrait {
+  width: min(42vw, 220px);
+  height: auto;
+  border-radius: 14px;
+}
