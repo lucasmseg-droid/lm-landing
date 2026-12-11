@@ -1,0 +1,155 @@
+:root {
+  --lm-navy: #061d33;
+  --lm-hero: #071f2a;
+  --lm-blue: #16558c;
+  --lm-accent: #8ed0ed;
+  --lm-light: #c3d5e6;
+  --lm-serif: Georgia, "Times New Roman", serif;
+  --lm-sans: Arial, sans-serif;
+}
+
+.lm-site-header,
+.lm-site-footer {
+  width: 100%;
+  color: #fff;
+}
+
+.lm-site-header {
+  background: var(--lm-hero);
+}
+
+.lm-site-header-inner,
+.lm-site-footer-inner {
+  box-sizing: border-box;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding-inline: clamp(20px, 6vw, 55px);
+}
+
+.lm-site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 30px;
+  flex-wrap: wrap;
+  padding-block: 20px;
+}
+
+.lm-site-header img,
+.lm-site-footer img {
+  display: block;
+  width: clamp(142px, 25vw, 205px);
+  height: auto;
+}
+
+.lm-site-header nav,
+.lm-site-footer nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.lm-site-header a,
+.lm-site-footer a {
+  color: var(--lm-light);
+  text-underline-offset: .24em;
+}
+
+.lm-site-header a {
+  font: 600 14px/1.4 var(--lm-sans);
+}
+
+.lm-site-footer {
+  background: var(--lm-navy);
+  font: 16px/1.6 var(--lm-serif);
+}
+
+.lm-site-footer-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px 35px;
+  flex-wrap: wrap;
+  padding-block: 42px 38px;
+}
+
+.lm-site-footer p {
+  margin: .2rem 0 .72rem;
+  color: var(--lm-light);
+  font-size: 13px;
+}
+
+.lm-site-footer a {
+  font-size: 13px;
+}
+
+.lm-site-footer .lm-site-footer-credit {
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #34516d;
+  text-align: center;
+  font: 11px/1.4 var(--lm-sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.lm-watermark {
+  position: relative;
+  isolation: isolate;
+}
+
+.lm-watermark::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 24px 4% auto auto;
+  z-index: -1;
+  width: clamp(110px, 21vw, 240px);
+  aspect-ratio: 1;
+  opacity: .045;
+  background: url("/assets/farol-marca-dagua.svg") center / contain no-repeat;
+}
+
+.lm-brand-font {
+  font-family: var(--lm-serif);
+}
+
+.lm-brand-font button,
+.lm-brand-font input,
+.lm-brand-font select,
+.lm-brand-font textarea {
+  font-family: var(--lm-sans);
+}
+
+@media (max-width: 600px) {
+  .lm-site-header-inner {
+    padding-block: 17px;
+  }
+
+  .lm-site-footer-inner {
+    padding-block: 30px;
+  }
+}
+
+.lm-brand-font.lm-diagnostico {
+  --bg: #071f2a;
+  --panel: #102b3c;
+  --panel-2: #15374a;
+  --blue: #8ed0ed;
+  --blue-strong: #16558c;
+}
+
+.lm-brand-font.lm-diagnostico-funil {
+  --ink: #061d33;
+  --brand: #16558c;
+  --brand-dark: #074171;
+  --accent: #8ed0ed;
+  background:
+    radial-gradient(circle at 22% 15%, #8ed0ed25, transparent 30rem),
+    linear-gradient(135deg, #071f2a, #174760);
+}
+
+.lm-brand-font .lm-watermark::before {
+  opacity: .12;
+  filter: brightness(0) invert(1);
+}

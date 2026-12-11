@@ -1,59 +1,80 @@
-:root {
-  font-family: system-ui, sans-serif;
-  color: #102033;
-  background: #eef6fb;
-}
-body {
+.lm-editorial {
   margin: 0;
-  line-height: 1.65;
+  background: #fff;
+  color: var(--lm-navy);
+  font: 17px/1.75 var(--lm-serif);
 }
-header, footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .75rem 2rem;
-  padding: 1.15rem max(1.25rem, calc((100vw - 54rem) / 2));
-  background: #102033;
-  color: white;
-}
-header a, footer a {
-  color: inherit;
-}
-main {
-  max-width: 54rem;
+
+.lm-editorial main,
+.lm-editorial.legal-page main.legal-shell {
+  box-sizing: border-box;
+  width: min(100%, 900px);
   margin: 0 auto;
-  padding: clamp(2rem, 7vw, 5rem) 1.25rem;
+  padding: clamp(38px, 7vw, 80px) clamp(20px, 6vw, 55px);
 }
-h1 {
-  font-size: clamp(2.25rem, 6vw, 4rem);
-  line-height: 1.08;
+
+.lm-editorial h1,
+.lm-editorial h2,
+.lm-editorial h3 {
+  color: var(--lm-navy);
+  font-family: var(--lm-serif);
+  font-weight: 400;
   letter-spacing: -.035em;
+}
+
+.lm-editorial h1 {
   margin: 0 0 1.25rem;
+  font-size: clamp(36px, 6vw, 62px);
+  line-height: 1.1;
 }
-h2 {
+
+.lm-editorial h2 {
   margin: 2rem 0 .5rem;
-  line-height: 1.25;
+  font-size: clamp(25px, 4vw, 39px);
+  line-height: 1.2;
 }
-p, article li {
+
+.lm-editorial h3 {
+  font-size: clamp(20px, 3vw, 26px);
+  margin: 1.5rem 0 .25rem;
+  line-height: 1.3;
+}
+
+.lm-editorial main p,
+.lm-editorial article li {
   max-width: 66ch;
 }
-.intro {
-  font-size: clamp(1.1rem, 3vw, 1.35rem);
+
+.lm-editorial .intro {
+  font-size: clamp(19px, 3vw, 23px);
+  line-height: 1.55;
 }
-a {
-  color: #12496b;
-  text-underline-offset: .18em;
+
+.lm-editorial main a {
+  color: var(--lm-blue);
+  text-underline-offset: .2em;
 }
-.contact {
+
+.lm-editorial main .contact {
   display: inline-block;
   margin-top: 1rem;
-  padding: .7rem 1.1rem;
-  border-radius: .4rem;
-  background: #102033;
+  padding: 13px 22px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #167ec5, #074171);
   color: white;
-  font-weight: 650;
+  font: 700 15px/1.4 var(--lm-sans);
+  text-decoration: none;
 }
-nav {
+
+.lm-editorial main > nav {
   margin-top: 2.5rem;
-  border-top: 1px solid #b6cbd8;
+  border-top: 1px solid #dbe5ef;
+}
+
+.lm-editorial .legal-card {
+  padding: 0;
+  background: transparent;
+  color: var(--lm-navy);
+  border: 0;
+  box-shadow: none;
 }

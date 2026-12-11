@@ -8,19 +8,14 @@
       content="Diagnostico rapido de protecao financeira da LM Gestao de Riscos."
     />
     <title>Diagnóstico de proteção | LM Gestão de Riscos</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="./styles.css?v=20260714-funil-lm-v1" />
-  </head>
-  <body>
+    <link rel="stylesheet" href="/identidade.css">
+</head>
+  <body class="lm-brand-font lm-diagnostico-funil">
     <main class="funnel-shell" id="app">
-      <section class="screen screen--hero is-active" id="heroScreen" aria-labelledby="heroTitle">
+      <section class="screen screen--hero is-active lm-watermark" id="heroScreen" aria-labelledby="heroTitle">
         <div class="brand-mark" aria-label="LM Gestão de Riscos">
-          <img src="./assets/lm-logo-transparent.png" alt="LM Gestão de Riscos" />
+          <img src="/assets/lm-logo-transparent.png" alt="LM Gestão de Riscos" />
         </div>
 
         <div class="hero-content">
@@ -49,7 +44,7 @@
       <section class="screen screen--quiz" id="quizScreen" aria-live="polite" hidden>
         <div class="quiz-card">
           <div class="brand-mark brand-mark--small">
-            <img src="./assets/lm-logo-transparent.png" alt="LM Gestão de Riscos" />
+            <img src="/assets/lm-logo-transparent.png" alt="LM Gestão de Riscos" />
           </div>
 
           <div class="progress-header" id="progressHeader">
@@ -64,6 +59,25 @@
         </div>
       </section>
     </main>
+    <footer class="lm-site-footer">
+    <div class="lm-site-footer-inner">
+      <a href="/" aria-label="LM Gestão de Riscos — início"><img src="/assets/lm-logo-transparent.png" width="867" height="235" alt="LM Gestão de Riscos"></a>
+      <div>
+        <strong>LM Gestão de Riscos</strong>
+        <p>Proteção financeira e gestão de riscos profissionais.</p>
+        <nav aria-label="Links do rodapé">
+          <a href="/protecao-360/">Proteção 360°</a>
+          <a href="/protecao-360/#profissoes">Profissões</a>
+          <a href="/conhecimento/">Central de conhecimento</a>
+          <a href="https://www.instagram.com/lmgestaoderiscos/">Instagram</a>
+          <a href="https://wa.me/5519995021177">WhatsApp</a>
+          <a href="/privacidade.html">Privacidade</a>
+          <a href="/termos.html">Termos</a>
+        </nav>
+      </div>
+    </div>
+    <p class="lm-site-footer-credit">Lucas Magalhães | Gestão de Riscos</p>
+  </footer>
 
     <script src="./script.js?v=20260714-funil-lm-v1"></script>
   </body>
