@@ -234,7 +234,9 @@ html,body{max-width:100%;overflow-x:hidden}*{box-sizing:border-box}[hidden]{disp
 <input autocomplete="given-name" name="name" placeholder="Seu primeiro nome" required maxlength="60" type="text"></label>
 <div class="wizard-question" hidden>
 <label>Qual é o seu WhatsApp com DDD?<input autocomplete="tel-national" inputmode="tel" name="phone" placeholder="(00) 00000-0000" required maxlength="20" type="tel"></label>
-<p class="formnote" style="margin:16px 0 0;font-size:13px;line-height:1.55">Ao solicitar o retorno, você pede que a LM Gestão de Riscos entre em contato pelo WhatsApp sobre esta análise. Consulte nossa <a href="/privacidade.html" rel="noopener" target="_blank" style="color:inherit;text-decoration:underline">Política de Privacidade</a>.</p>
+<label>Qual é o seu e-mail?<input autocomplete="email" name="email" placeholder="voce@exemplo.com" required maxlength="254" type="email"></label>
+<label style="display:flex;align-items:flex-start;gap:10px"><input name="newsletter" type="checkbox" style="width:auto;flex:none;margin:4px 0 0"><span>Quero receber o boletim semanal <strong>Proteção em Pauta</strong> por e-mail. Posso cancelar quando quiser.</span></label>
+<p class="formnote" style="margin:16px 0 0;font-size:13px;line-height:1.55">Ao enviar, você autoriza a LM Gestão de Riscos a falar com você por e-mail, telefone ou WhatsApp sobre este pedido. Consulte nossa <a href="/privacidade.html" rel="noopener" target="_blank" style="color:inherit;text-decoration:underline">Política de Privacidade</a>.</p>
 </div></div>
 <div class="wizard-nav"><button hidden id="wizard-back" type="button">← Voltar</button><span aria-live="polite" id="wizard-count">1 / 3</span></div>
 <div class="wizard-track" aria-hidden="true"><div id="wizard-bar"></div></div>
@@ -285,7 +287,7 @@ html,body{max-width:100%;overflow-x:hidden}*{box-sizing:border-box}[hidden]{disp
     bar.style.width = (i + 1) / steps.length * 100 + '%';
     back.hidden = i === 0;
     next.disabled = false;
-    next.textContent = i === steps.length - 1 ? 'Solicitar retorno pelo WhatsApp' : 'Continuar →';
+    next.textContent = i === steps.length - 1 ? 'Solicitar retorno' : 'Continuar →';
     if(moveFocus) steps[i].querySelector('select, input').focus();
   }
   given.addEventListener('input', () => given.setCustomValidity(''));
@@ -313,7 +315,7 @@ html,body{max-width:100%;overflow-x:hidden}*{box-sizing:border-box}[hidden]{disp
     try {
       const result = await fetch('/api/site-lead', {
         method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({name, goal:interest, phone:phone.value.replace(/[^0-9]/g,''), consent:true})
+        body: JSON.stringify({name, goal:interest, phone:phone.value.replace(/[^0-9]/g,''), consent:true, email:f.elements.namedItem('email').value.trim(), newsletter:f.elements.namedItem('newsletter').checked, permissionVersion:'site-contato-v2'})
       });
       if (result.status !== 201 || (await result.json()).ok !== true) throw Error('save');
     } catch {
