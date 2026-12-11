@@ -4,7 +4,7 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") { res.setHeader("Allow","POST"); return res.status(405).json({ok:false}); }
   const origin = req.headers.origin || "";
-  const hosts = new Set(["lmgestaoderiscos.vercel.app",process.env.VERCEL_URL,process.env.VERCEL_BRANCH_URL].filter(Boolean));
+  const hosts = new Set(["lmgestaoderiscos.com.br","www.lmgestaoderiscos.com.br","lmgestaoderiscos.vercel.app",process.env.VERCEL_URL,process.env.VERCEL_BRANCH_URL].filter(Boolean));
   try { const u = new URL(origin); if (u.protocol !== "https:" || !hosts.has(u.hostname) || u.origin !== origin) return res.status(403).json({ok:false}); }
   catch { return res.status(403).json({ok:false}); }
   if (!/^application\/json(?:;|$)/i.test(req.headers["content-type"]||"")) return res.status(415).json({ok:false});
