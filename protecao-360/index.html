@@ -297,6 +297,7 @@ html,body{max-width:100%;overflow-x:hidden}*{box-sizing:border-box}[hidden]{disp
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (submitted || sending) return;
+    if (i === 0 && goal.value === 'planos de saúde') { window.location.href = '/planos-de-saude/#cotacao'; return; }
     if (i === 1) {
       given.setCustomValidity(given.value.trim() ? '' : 'Informe seu primeiro nome.');
       if (!given.reportValidity()) return;
