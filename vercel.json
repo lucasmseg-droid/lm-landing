@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/implantodontistas",
+      "destination": "/dentistas/",
+      "permanent": true
+    }
+  ]
+}
