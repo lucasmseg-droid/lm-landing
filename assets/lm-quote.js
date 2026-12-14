@@ -8,8 +8,12 @@
   const wa = f.querySelector('#wizard-whatsapp');
   const goal = f.elements.namedItem('goal'), given = f.elements.namedItem('name');
   const phone = f.elements.namedItem('phone');
+  const profession = f.elements.namedItem('profession');
+  const age = f.elements.namedItem('age');
+  const income = f.elements.namedItem('income');
   let i = 0, submitted = false, sending = false;
-  const messageFor = (data) => ['Olá! Gostaria de solicitar uma análise.', 'Produto: ' + data.goal, 'Nome: ' + data.name, 'WhatsApp: ' + data.phone, 'E-mail: ' + data.email].join('\n');
+  const money = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
+  const messageFor = (data) => ['Olá! Gostaria de solicitar uma análise.', 'Produto: ' + data.goal, 'Nome: ' + data.name, 'Profissão/especialidade: ' + profession.value.trim(), 'Idade: ' + age.value + ' anos', 'Renda mensal: ' + money.format(Number(income.value)), 'WhatsApp: ' + data.phone, 'E-mail: ' + data.email].join('\n');
   function render(moveFocus = false) {
     steps.forEach((q, j) => {
       q.hidden = i !== j;
@@ -23,13 +27,15 @@
     if(moveFocus) steps[i].querySelector('select, input').focus();
   }
   given.addEventListener('input', () => given.setCustomValidity(''));
+  profession.addEventListener('input', () => profession.setCustomValidity(''));
   phone.addEventListener('input', () => phone.setCustomValidity(''));
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (submitted || sending) return;
     if (i === 1) {
       given.setCustomValidity(given.value.trim() ? '' : 'Informe seu primeiro nome.');
-      if (!given.reportValidity()) return;
+      profession.setCustomValidity(profession.value.trim() ? '' : 'Informe sua profissão ou especialidade.');
+      if (!f.reportValidity()) return;
     }
     if (i === 2) {
       const digits = phone.value.replace(/[^0-9]/g, '');

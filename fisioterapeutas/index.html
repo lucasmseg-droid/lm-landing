@@ -232,8 +232,12 @@ html,body{max-width:100%;overflow-x:hidden}*{box-sizing:border-box}[hidden]{disp
 <option value="planos de saúde">Plano de saúde</option>
 <option value="responsabilidade civil profissional (RC)">Responsabilidade civil profissional</option>
 </select></label>
-<label class="wizard-question" hidden>Como posso te chamar?
-<input autocomplete="given-name" name="name" placeholder="Seu primeiro nome" required maxlength="60" type="text"></label>
+<div class="wizard-question" hidden>
+<label>Como posso te chamar?<input autocomplete="given-name" name="name" placeholder="Seu primeiro nome" required maxlength="60" type="text"></label>
+<label>Qual é a sua profissão ou especialidade?<input autocomplete="organization-title" name="profession" required maxlength="120" type="text"></label>
+<label>Qual é a sua idade?<input name="age" required type="number" min="18" max="120" step="1" inputmode="numeric"></label>
+<label>Qual é a sua renda mensal (R$)?<input name="income" required type="number" min="0" step="0.01" inputmode="decimal"></label>
+</div>
 <div class="wizard-question" hidden>
 <label>Qual é o seu WhatsApp com DDD?<input autocomplete="tel-national" inputmode="tel" name="phone" placeholder="(00) 00000-0000" required maxlength="20" type="tel"></label>
 <label>Qual é o seu e-mail?<input autocomplete="email" name="email" placeholder="voce@exemplo.com" required maxlength="254" type="email"></label>
