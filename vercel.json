@@ -4,6 +4,11 @@
       "source": "/implantodontistas",
       "destination": "/dentistas/",
       "permanent": true
+    },
+    {
+      "source": "/implantodontistas/",
+      "destination": "/dentistas/",
+      "permanent": true
     }
   ]
 }
