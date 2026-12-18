@@ -57,6 +57,7 @@
         body: JSON.stringify(data)
       });
       if (result.status !== 201 || (await result.json()).ok !== true) throw Error('save');
+      window.lmAnalyticsEvent?.('generate_lead');
     } catch {
       f.querySelector('#lead-done').textContent = 'Continue seu pedido pelo WhatsApp';
     }
@@ -70,6 +71,7 @@
     note.hidden = true;
     done.hidden = false;
     f.querySelector('#lead-done').focus();
+    window.lmAnalyticsEvent?.('whatsapp_click');
     window.location.assign(wa.href);
   });
   back.addEventListener('click', () => { if (i > 0) { i--; render(true); } });
