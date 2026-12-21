@@ -46,8 +46,8 @@
 }
 
 .lm-editorial .intro {
-  font-size: clamp(19px, 3vw, 23px);
-  line-height: 1.55;
+  font-size: var(--lm-type-prose, 1rem);
+  line-height: 1.65;
 }
 
 .lm-editorial main a {

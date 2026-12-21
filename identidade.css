@@ -163,6 +163,7 @@
    Compatibilidade com os estilos legados das páginas, sem alterar cores ou layout. */
 :root {
   --lm-type-body: 1rem;
+  --lm-type-prose: 1.0625rem;
   --lm-type-h1: clamp(2rem, 4.8vw, 3.5rem);
   --lm-type-h2: clamp(1.625rem, 3.1vw, 2.25rem);
   --lm-type-h3: clamp(1.25rem, 2vw, 1.5rem);
@@ -175,6 +176,8 @@ html body {
   font-size: var(--lm-type-body) !important;
   line-height: 1.65 !important;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 html body h1:not(.lm-visually-hidden) {
   font-size: var(--lm-type-h1) !important;
@@ -206,14 +209,14 @@ html body #inicio .lm-desktop-title {
   font-size: clamp(2rem, 5.3vw, 4rem) !important;
   line-height: 1.08 !important;
 }
-html body .lm-editorial main p:not([class]),
-html body .lm-editorial main article li:not([class]) {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-}
-html body .lm-editorial main .intro {
-  font-size: clamp(1.125rem, 2.2vw, 1.25rem);
-  line-height: 1.6;
+/* Parágrafos introdutórios e corridos têm a mesma escala. */
+html body.lm-editorial main p.intro,
+html body.lm-editorial main p:not([class]):not([style*="font-size"]):not(form *),
+html body.lm-editorial main article li:not([class]):not(form *),
+html body:not(.lm-editorial):not(.lm-brand-font) :is(.section-copy,.clinic,.steps,.intro,.lm-path-heading,.lm-income-copy,.lm-orbit-heading) p:not([class]):not([style*="font-size"]) {
+  font-size: var(--lm-type-prose) !important;
+  line-height: 1.65 !important;
+  font-weight: 400;
 }
 html body :is(button, input, select, textarea) {
   line-height: 1.4;
@@ -226,8 +229,7 @@ html body :is(.lm-site-footer p, .lm-site-footer a, .foot p, .foot a, .footnote)
   line-height: 1.5;
 }
 @media (max-width: 600px) {
-  html body .lm-editorial main p:not([class]),
-  html body .lm-editorial main article li:not([class]) { font-size: 1rem; }
+  :root { --lm-type-prose: 1rem; }
 }
 
 /* Não exibir chamadas de contato direto por e-mail. */
