@@ -229,3 +229,6 @@ html body :is(.lm-site-footer p, .lm-site-footer a, .foot p, .foot a, .footnote)
   html body .lm-editorial main p:not([class]),
   html body .lm-editorial main article li:not([class]) { font-size: 1rem; }
 }
+
+/* Não exibir chamadas de contato direto por e-mail. */
+.lm-form-actions a[href^="mailto:" i], .lm-footer-icons a[href^="mailto:" i]{display:none!important}
