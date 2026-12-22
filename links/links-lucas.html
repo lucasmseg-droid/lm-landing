@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Magalhães — Proteção de Renda</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{min-height:100vh;background:radial-gradient(900px 600px at 50% -10%,#14407e 0%,#0a2450 45%,#061633 100%);color:#fff;display:flex;justify-content:center;padding:48px 20px 40px;position:relative;overflow-x:hidden}
+  body::before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 22%,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(2px 2px at 82% 14%,rgba(255,255,255,.4) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 38%,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 24% 58%,rgba(255,255,255,.3) 50%,transparent 51%),radial-gradient(2px 2px at 90% 66%,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 84%,rgba(255,255,255,.3) 50%,transparent 51%);pointer-events:none}
+  main{width:100%;max-width:430px;text-align:center;position:relative}
+  .avatar{width:104px;height:104px;object-fit:cover;border-radius:50%;margin:0 auto 18px;background:linear-gradient(145deg,#1b4f9c,#0a2450);border:3px solid #b8e62e;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;letter-spacing:1px;box-shadow:0 0 42px rgba(184,230,46,.28)}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.3px}
+  .role{margin-top:6px;font-size:15px;color:#c7d7f2}
+  .role b{color:#b8e62e;font-weight:700}
+  .handle{margin-top:4px;font-size:13.5px;color:#8fa8cf}
+  nav{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+  a.btn{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:17px 20px;text-align:left;transition:transform .15s,background .15s}
+  a.btn:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+  a.btn .t{font-size:16.5px;font-weight:750}
+  a.btn .s{font-size:13px;color:#a9bedd;margin-top:2px}
+  a.btn.main{background:#b8e62e;border-color:#b8e62e;color:#0a1f3d;box-shadow:0 10px 30px rgba(184,230,46,.25)}
+  a.btn.main .s{color:#33501a}
+  a.btn.waiting{opacity:.55;border-style:dashed;pointer-events:none}
+  .tag{float:right;font-size:10.5px;font-weight:800;letter-spacing:.6px;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 9px;margin-top:2px}
+  a.btn.main .tag{background:rgba(10,31,61,.14)}
+  footer{margin-top:36px;font-size:12.5px;color:#7d94bb;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <img class="avatar" src="data:image/jpeg;base64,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" alt="Lucas Magalhães">
+  <h1>Lucas Magalhães</h1>
+  <p class="role">Especialista em <b>proteção de renda</b> para todas as profissões</p>
+  <p class="handle">@lmgestaoderiscos</p>
+
+  <nav>
+    <a class="btn main" href="https://lmgestaoderiscos.com.br/dit/#simulador">
+      <div class="t">🛡️ Seguro de Renda (DIT)</div>
+      <div class="s">Simule quanto custa proteger sua renda</div>
+    </a>
+
+    <a class="btn" href="https://lmgestaoderiscos.com.br/responsabilidade-civil-profissional/#simulador">
+      <div class="t">⚖️ Responsabilidade Civil Profissional</div>
+      <div class="s">Simule a proteção da sua profissão</div>
+    </a>
+
+    <a class="btn" href="https://wa.me/5519995021177?text=Ol%C3%A1%2C%20Lucas!%20Vim%20pelo%20Instagram%20e%20quero%20saber%20mais%20sobre%20prote%C3%A7%C3%A3o%20de%20renda.">
+      <div class="t">Falar comigo no WhatsApp</div>
+      <div class="s">Resposta direta, sem robô</div>
+    </a>
+
+    <a class="btn" href="https://wecover.travel/seguroviagem">
+      <div class="t">✈️ Seguro Viagem</div>
+      <div class="s">Cotação online em minutos</div>
+    </a>
+
+    <a class="btn" href="https://lmgestaoderiscos.com.br">
+      <div class="t">Site da LM Gestão de Riscos</div>
+      <div class="s">Conheça todas as proteções</div>
+    </a>
+  </nav>
+
+  <footer>Proteção 360: renda, profissão, saúde e futuro.<br>Um só lugar, um só especialista.</footer>
+</main>
+</body>
+</html>
