@@ -19,17 +19,20 @@
 /* Keep the iOS date control within the same bounds as the numeric fields. */
 .lm-sim #sim-birth{min-width:0;min-inline-size:0;width:100%;max-width:100%;box-sizing:border-box;margin:0}
 @supports (-webkit-touch-callout:none){.lm-sim #sim-birth{-webkit-appearance:none;appearance:none;height:52px;text-align:left}.lm-sim #sim-birth::-webkit-date-and-time-value{min-width:0;text-align:left;margin:0}}
-</style></head>
-<body class="lm-editorial">
-  <header class="lm-site-header">
-    <div class="lm-site-header-inner">
-      <a href="/" aria-label="LM Gestão de Riscos — início"><img src="/assets/lm-logo-transparent.png" width="867" height="235" alt="LM Gestão de Riscos"></a>
-      <nav aria-label="Navegação principal">
-        <a href="/protecao-360/">Proteção 360°</a>
-        <a href="/conhecimento/">Central de conhecimento</a>
-      </nav>
-    </div>
-  </header>
+</style><link rel="stylesheet" href="/assets/lm-navigation.css?v=20261223"><script src="/assets/lm-navigation.js?v=20261223" defer></script>
+</head>
+<body class="lm-editorial lm-global-page">
+  <header class="lm-global-header">
+<div class="lm-global-shell">
+<a href="/" class="lm-global-brand" aria-label="Página inicial"><img src="/assets/lm-logo-transparent.png" width="867" height="235" alt="Lucas Magalhães | Gestão de Riscos"></a>
+<details class="lm-global-toggle" open><summary class="lm-global-trigger">Menu</summary>
+<nav class="lm-global-nav" aria-label="Navegação principal">
+<details class="lm-global-group"><summary>Seguros</summary><div class="lm-global-panel"><a href="/dit/">Proteção de renda (DIT)</a><a href="/seguro-de-vida/">Seguro de vida</a><a href="/responsabilidade-civil-profissional/">Responsabilidade civil profissional</a><a href="/seguro-de-vida-em-grupo/">Seguro de vida em grupo</a><a href="/seguro-viagem/">Seguro viagem</a><a href="/seguro-afastamento/">Seguro para afastamento</a><a href="/seguro-para-maos/">Seguro para mãos</a><a href="/seguro-em-vida/">Coberturas em vida</a><a href="/seguro-profissional/">Seguro profissional</a></div></details>
+<a href="/planos-de-saude/">Planos de saúde</a><a href="/previdencia-privada/" aria-current="page">Previdência privada</a>
+<details class="lm-global-group"><summary>Profissões</summary><div class="lm-global-panel"><a href="/protecao-360/">Proteção 360°</a><a href="/autonomos/">Autônomos e empresários</a><a href="/dentistas/">Dentistas</a><a href="/esteticistas/">Esteticistas</a><a href="/fisioterapeutas/">Fisioterapeutas</a><a href="/medicos/">Médicos</a><a href="/veterinarios/">Veterinários</a></div></details>
+<a href="/conhecimento/">Guias e artigos</a><a href="/sobre-lucas-magalhaes/">Quem somos</a>
+<a class="lm-global-contact" href="https://wa.me/5519995021177" aria-label="Contato pelo WhatsApp">WhatsApp</a>
+</nav></details></div></header><nav class="lm-breadcrumbs" aria-label="Caminho de navegação"><a href="/">Início</a><span aria-hidden="true">›</span><span aria-current="page">Previdência privada</span></nav>
   <main class="lm-watermark">
 <article><h1>Previdência privada: planeje sua aposentadoria</h1><p class="intro">Descubra quanto tempo você tem para construir uma reserva para a aposentadoria e organize uma estratégia de contribuições alinhada à sua realidade.</p><section id="simulador" class="lm-sim" aria-labelledby="sim-title"><h2 id="sim-title">Simulador de previdência privada</h2><p>Informe sua data de nascimento, a idade em que pretende se aposentar e o valor mensal. O simulador soma suas contribuições, sem incluir rendimentos, inflação, taxas ou impostos.</p><form id="lm-product-sim" data-kind="futuro" action="/api/site-lead" method="post"><p id="sim-progress" aria-live="polite">Etapa 1 de 2</p><div class="sim-track"><span id="sim-bar"></span></div><fieldset><legend>Seu planejamento para aposentadoria</legend><label for="sim-birth">Data de nascimento</label><input id="sim-birth" name="birth" type="date" required><label for="sim-retire">Com que idade pretende se aposentar?</label><input id="sim-retire" name="retire" type="number" min="18" max="110" step="1" required inputmode="numeric"><label for="sim-contribution">Quanto você pode contribuir por mês? (R$)</label><input id="sim-contribution" name="contribution" type="number" min="1" max="10000000" step="0.01" required inputmode="decimal"><p id="sim-summary" aria-live="polite"></p></fieldset><fieldset hidden disabled><legend>Como podemos entrar em contato?</legend><label for="sim-name">Nome</label><input id="sim-name" name="name" type="text" autocomplete="given-name" maxlength="60" required><label for="sim-phone">WhatsApp com DDD</label><input id="sim-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" required><label class="sim-consent"><input name="consent" type="checkbox" required><span>Autorizo o contato para atendimento desta solicitação. <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></fieldset><div class="sim-nav"><button id="sim-back" type="button" hidden>Voltar</button><button id="sim-next" type="submit">Continuar</button></div><p id="sim-status" role="status"></p><a id="sim-wa" hidden>FALAR PELO WHATSAPP</a></form></section><script src="/assets/lm-product-sim.js" defer></script></article>
   </main>
@@ -42,7 +45,7 @@
         <nav aria-label="Links do rodapé">
           <a href="/protecao-360/">Proteção 360°</a>
           <a href="/protecao-360/#profissoes">Profissões</a>
-          <a href="/conhecimento/">Central de conhecimento</a>
+          <a href="/conhecimento/">Guias e artigos</a>
           <a href="/privacidade.html">Privacidade</a>
           <a href="/termos.html">Termos</a>
         </nav>
