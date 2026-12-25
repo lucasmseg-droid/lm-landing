@@ -54,3 +54,87 @@ html{scroll-padding-top:82px}
 }
 @media(max-width:580px){.lm-global-brand img{width:148px}.lm-article-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.lm-article-nav .lm-article-prev{grid-column:1;grid-row:1}.lm-article-nav .lm-article-next{grid-column:2;grid-row:1}.lm-article-nav .lm-article-all{grid-column:1/-1;grid-row:2}.lm-article-nav .lm-article-next:only-of-type{grid-column:2}.lm-article-nav a{padding:9px}}
 @media(max-width:320px){.lm-global-shell{gap:8px}.lm-global-brand img{width:130px}.lm-global-trigger{padding-inline:8px}}
+
+/* LM | Profundidade e movimento */
+
+body #inicio.hero-approved, body #sobre.band, body.lm-editorial main article>h1 {
+  background:
+    radial-gradient(ellipse 60% 85% at 4% 0%, #2978a567, transparent 78%),
+    radial-gradient(ellipse 45% 70% at 91% 26%, #2898b44a, transparent 85%),
+    linear-gradient(155deg,#0a263c,#061725 65%,#04121e) !important;
+}
+body #inicio .lm-desktop-copy,body #inicio>.hero-approved-frame, body #inicio .hero-approved-frame>.capa-marca {
+  background:transparent!important;
+}
+body #inicio>.hero-approved-frame::after, body #sobre.band::before, body.lm-editorial main article>h1::before {
+  content:""; display:block; position:absolute; inset:0; pointer-events:none;
+  height:auto; width:auto; z-index:0;
+  background:linear-gradient(#a8ddff10 1px, transparent 1px),
+             linear-gradient(90deg,#a8ddff10 1px, transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse at 43% 28%,black,transparent 74%);
+  mask-image:radial-gradient(ellipse at 43% 28%,black,transparent 74%);
+}
+body #inicio .lm-desktop-photo {
+  z-index:1;
+  -webkit-mask-image:linear-gradient(90deg, transparent, black 23%, black 80%, transparent);
+  mask-image:linear-gradient(90deg, transparent, black 23%, black 80%, transparent);
+}
+body #inicio .lm-desktop-photo::before {
+  -webkit-mask-image:linear-gradient(transparent, black 26%, black 75%, transparent);
+  mask-image:linear-gradient(transparent, black 26%, black 75%, transparent);
+}
+body #inicio .lm-desktop-photo::after {display:none}
+body #inicio .lm-desktop-cta {box-shadow:0 8px 30px #43baff30,inset 0 1px #ffffff70}
+body .lm-path-card,body .lm-home-main .lm-income-feature {
+  box-shadow:0 22px 50px -20px #0b38563d,0 4px 14px #12354e09;
+}
+@media(max-width:850px) {
+  body #inicio .lm-desktop-photo {
+    background:var(--lm-profession-photo) center 47%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(transparent,black 20%,black 75%,transparent);
+    mask-image:linear-gradient(transparent,black 20%,black 75%,transparent);
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes lm-arrive {
+    from {opacity:0;transform:translateY(var(--rise,36px)) scale(.97);filter:blur(var(--soft,10px))}
+    to {opacity:1;transform:none;filter:none}
+  }
+  #inicio .lm-desktop-copy>*,#inicio .lm-desktop-photo,#inicio .hero-approved-frame>img,body.lm-editorial main article>h1 {
+    animation:lm-arrive .78s cubic-bezier(.2,.74,.23,1) backwards;
+  }
+  #inicio .lm-desktop-title {animation-delay:65ms}
+  #inicio .lm-desktop-description {animation-delay:135ms}
+  #inicio .lm-desktop-cta {animation-delay:200ms}
+  #inicio .lm-desktop-photo {animation-duration:1s;animation-delay:100ms}
+  @media(max-width:850px) {body.lm-editorial,#inicio {--soft:4px;--rise:20px}}
+}
+
+/* Abertura dos guias, produtos e documentos */
+body.lm-editorial main article>h1 {
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  color:#fff;
+  padding:clamp(24px,4vw,48px) clamp(18px,4vw,42px);
+  border-radius:18px;
+  overflow-wrap:anywhere;
+  box-shadow:0 20px 46px -26px #0b385671;
+}
+body.lm-editorial main article>h1::before {
+  z-index:-1;
+  border-radius:inherit;
+}
+body.lm-editorial main article>img:not(.lm-author-portrait) {
+  box-shadow:0 22px 48px -22px #0b385655;
+}
+@media(max-width:850px){
+  #inicio .hero-approved-frame>img {position:relative;z-index:1}
+}
+@media print, (forced-colors:active){
+  body.lm-editorial main article>h1 {
+    color:CanvasText;background:none!important;box-shadow:none;padding:0;
+  }
+  body.lm-editorial main article>h1::before {display:none}
+}
