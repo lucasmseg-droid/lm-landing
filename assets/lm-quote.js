@@ -71,7 +71,7 @@
     note.hidden = true;
     done.hidden = false;
     f.querySelector('#lead-done').focus();
-    window.lmAnalyticsEvent?.('whatsapp_click');
+    window.lmAnalyticsEvent?.('whatsapp_redirect');
     window.location.assign(wa.href);
   });
   back.addEventListener('click', () => { if (i > 0) { i--; render(true); } });

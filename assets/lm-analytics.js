@@ -4,16 +4,41 @@
   const id = 'G-DEPQZP2TEV', key = 'lm-analytics-consent-v1';
   let choice = null, started = false;
   try { choice = localStorage.getItem(key); } catch {}
+  const internalKey = 'lm-internal-v1';
+  let internal = false, leadRecorded = false, viewed = false;
+  try { internal = localStorage.getItem(internalKey) === 'yes'; } catch {}
+  const production = location.origin === 'https://lmgestaoderiscos.com.br';
+  const excluded = () => internal || !production || navigator.webdriver || document.prerendering;
+  window.addEventListener('storage', e => {
+    if (e.key === internalKey || e.key === key || e.key === null) {
+      try {
+        internal = localStorage.getItem(internalKey) === 'yes';
+        choice = localStorage.getItem(key);
+      } catch { choice = null; }
+      window['ga-disable-' + id] = excluded() || choice !== 'yes';
+      if (choice !== 'yes' && started) window.gtag('consent','update',{analytics_storage:'denied'});
+      if (!excluded() && choice === 'yes') {
+        if (started) window.gtag('consent','update',{analytics_storage:'granted'});
+        else start();
+      }
+    }
+  });
+  document.addEventListener('prerenderingchange', start, {once:true});
   const safePage = location.origin + location.pathname;
   let safeRef = '';
   try { if (document.referrer) safeRef = new URL(document.referrer).origin + '/'; } catch {}
   function send(name) {
-    if (choice !== 'yes' || !started || !['generate_lead','whatsapp_click'].includes(name)) return;
+    if (excluded() || choice !== 'yes' || !started ||
+        !['generate_lead','whatsapp_click','whatsapp_redirect','simulation_started'].includes(name)) return;
+    if (name === 'generate_lead') {
+      if (leadRecorded) return;
+      leadRecorded = true;
+    }
     window.gtag('event', name, {send_to:id, page_location:safePage});
   }
   window.lmAnalyticsEvent = send;
   function start() {
-    if (started || choice !== 'yes') return;
+    if (excluded() || started || choice !== 'yes') return;
     started = true;
     window['ga-disable-' + id] = false;
     window.dataLayer = window.dataLayer || [];
@@ -22,7 +47,10 @@
     window.gtag('set',{page_location:safePage,page_referrer:safeRef,allow_google_signals:false,allow_ad_personalization_signals:false});
     window.gtag('js',new Date());
     window.gtag('config',id,{send_page_view:false,page_location:safePage,page_referrer:safeRef,allow_google_signals:false,allow_ad_personalization_signals:false});
-    window.gtag('event','page_view',{send_to:id,page_location:safePage,page_referrer:safeRef});
+    if (!viewed) {
+      viewed = true;
+      window.gtag('event','page_view',{send_to:id,page_location:safePage,page_referrer:safeRef});
+    }
     const tag=document.createElement('script');
     tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
     document.head.append(tag);
@@ -30,7 +58,7 @@
   function save(value) {
     choice=value;
     try {localStorage.setItem(key,value);} catch {}
-    if(value==='yes'){if(started){window['ga-disable-'+id]=false;window.gtag('consent','update',{analytics_storage:'granted'});}else start();}
+    if(value==='yes'){if(excluded()){show(false);return;}if(started){window['ga-disable-'+id]=false;window.gtag('consent','update',{analytics_storage:'granted'});}else start();}
     else {
       window['ga-disable-'+id]=true;
       if(started) window.gtag('consent','update',{analytics_storage:'denied'});
@@ -61,7 +89,7 @@
     const link=document.createElement('a');link.href='/privacidade.html';link.textContent='Privacidade';link.style.color='#16558c';msg.append(link);
     const buttons=document.createElement('div');buttons.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
     const reject=button('Recusar análise',()=>save('no')),accept=button('Aceitar análise',()=>save('yes'));accept.style.background='#16558c';accept.style.color='#fff';
-    buttons.append(reject,accept);panel.append(msg,buttons);document.body.append(panel);show(choice!== 'yes' && choice!== 'no');
+    buttons.append(reject,accept);panel.append(msg,buttons);document.body.append(panel);show(production && !internal && choice!== 'yes' && choice!== 'no');
     const prefs=button('Preferências de cookies',()=>show(true));
     prefs.style.cssText='font:13px Arial,sans-serif;color:#16558c;background:white;border:1px solid #b8c7d4;border-radius:4px;padding:7px 12px;margin:8px;cursor:pointer';
     const dest=document.querySelector('footer')||document.body;dest.append(prefs);
@@ -70,6 +98,12 @@
       if(!a)return;
       try{const u=new URL(a.href);if(['wa.me','api.whatsapp.com','web.whatsapp.com'].includes(u.hostname))send('whatsapp_click');}catch{}
     },true);
+    const form = document.querySelector('#demoform,#lm-product-sim,#rc-quote,#health-quote');
+    if (form) form.addEventListener('input', function onInput(e) {
+      if (!e.isTrusted || choice !== 'yes' || excluded()) return;
+      send('simulation_started');
+      form.removeEventListener('input',onInput);
+    });
     if(choice==='yes')start();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Visitas internas | LM Gestão de Riscos</title>
+<style>body{margin:10vh auto;padding:1.5rem;max-width:35rem;font:18px/1.6 system-ui;color:#092747}button{background:#123d60;color:white;padding:.8rem 1rem;border:0;border-radius:8px;font:inherit;cursor:pointer}a{color:#145989}h1{line-height:1.2}</style></head>
+<body><main><small>LM GESTÃO DE RISCOS</small><h1>Visitas internas</h1>
+<p id="state" role="status">Ative o JavaScript para conferir a preferência.</p>
+<button hidden type="button"></button>
+<p>Esta escolha vale só para este navegador. Repita nos outros dispositivos e após limpar os dados do site. O atendimento e os formulários continuam funcionando. Enviar um formulário gera uma solicitação real.</p>
+<a href="/">Voltar ao site</a></main>
+<script>
+const state = document.getElementById('state'), button=document.querySelector('button'), key='lm-internal-v1';
+function update(toggle=false) {
+  try {
+    if(toggle) {
+      if(localStorage.getItem(key)==='yes') localStorage.removeItem(key);
+      else localStorage.setItem(key,'yes');
+    }
+    const active=localStorage.getItem(key)==='yes';
+    state.textContent=active?'Exclusão ativa. As próximas visitas neste navegador ficarão fora do Google Analytics.':'Exclusão inativa. A medição segue suas preferências de cookies.';
+    button.textContent=active?'Desativar exclusão':'Excluir minhas visitas';
+    button.hidden=false;
+  } catch {state.textContent='O navegador bloqueou o armazenamento local. Recuse os cookies de análise no site.';button.hidden=true;}
+}
+button.onclick=()=>update(true);update();
+</script></body></html>
